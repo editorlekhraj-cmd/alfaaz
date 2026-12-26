@@ -4,6 +4,20 @@
 
 *Copy the text shown in any video, or the words spoken in it. Hindi, English and Hinglish, offline, for Windows and Mac.*
 
+## About
+
+Alfaaz ek free software hai jo video se text nikaalta hai. Video rokkar haath se type karne ki zaroorat nahi: shortcut dabao, text copy ho jata hai, jahan chaho paste karo.
+
+**Kya karta hai**
+- **Screen ka text:** chalti video par box banao, usme likha text copy.
+- **Bola hua:** video ki awaaz sunkar shabd likh deta hai.
+- **Video file:** apne computer ki video do, uska bola hua text mil jata hai. Video chalani nahi padti.
+- **Hindi apni pasand se:** boli hui Hindi Roman ya देवनागरी mein.
+
+**Kiske kaam ka hai:** video editors, content creators, students, aur jise bhi video se caption, script ya notes chahiye.
+
+**Kya khaas hai:** Hindi, English aur Hinglish teeno samajhta hai. Sab kuch tumhare computer par hota hai, video kahin upload nahi hoti. Internet ya account nahi chahiye.
+
 ## Download
 
 | Computer | Download | Size |
