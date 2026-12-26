@@ -1,7 +1,7 @@
 """Writes the words spoken in a sound or video file, offline. The Mac app runs it once per file: speech.py <file>
 
 One JSON line out for each step: {"shape": [...]}, {"progress": 0..1}, and last {"text": "..."} or {"error": "..."}.
-Same rules as Speech in windows-src/TextCopy.cs. No files are written, so it can be killed at any time.
+Same rules as Speech in windows/TextCopy.cs. No files are written, so it can be killed at any time.
 """
 import json
 import os

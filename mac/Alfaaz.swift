@@ -1,4 +1,4 @@
-// Alfaaz for Mac. Copies text from any playing video, offline. Behaves like windows-src/TextCopy.cs.
+// Alfaaz for Mac. Copies text from any playing video, offline. Behaves like windows/TextCopy.cs.
 import AppKit
 import AVFoundation
 import Carbon.HIToolbox

@@ -25,7 +25,7 @@ fi
 echo "$MODEL_SHA  models/speech.bin" | shasum -a 256 -c
 
 cp mac/Info.plist "$APP/Contents/"
-cp mac/speech.py windows-src/reader.py windows-src/roman.py "$RES/src/"
+cp mac/speech.py windows/reader.py windows/roman.py "$RES/src/"
 cp -R models "$RES/models"
 cp "mac/Kaise chalayein.txt" build/Alfaaz-Mac/
 mkdir build/Alfaaz.iconset
