@@ -345,7 +345,11 @@ struct Entry: Identifiable {
 @MainActor final class Alfaaz: ObservableObject {
     enum Phase { case rest, listening, writing }
     static let bars = 52
-    static let still = (0..<bars).map { Float(0.05 + 0.16 * pow(sin(Double($0) * 0.33) * sin(Double($0) * 0.121 + 0.4), 2)) }
+    static let still: [Float] = (0..<bars).map { (i: Int) -> Float in
+        let x = Double(i)
+        let swing: Double = sin(x * 0.33) * sin(x * 0.121 + 0.4)
+        return Float(0.05 + 0.16 * swing * swing)
+    }
 
     @Published var items: [Entry] = [] // newest first
     @Published var removed: [Entry]? // for Undo
@@ -666,21 +670,34 @@ struct ActionButton: View {
 
 struct Stage: View {
     @ObservedObject var app: Alfaaz
+
+    private var state: String {
+        switch app.phase {
+        case .rest: return "Ready"
+        case .listening: return "Listening"
+        case .writing: return "Writing"
+        }
+    }
+
+    private func bar(_ i: Int) -> some View {
+        let place: Double = (Double(i) + 0.5) / Double(Alfaaz.bars)
+        let lit: Bool = app.phase == .listening || place <= app.progress
+        let colour: Color = lit ? app.source.colour : Color.white.opacity(0.2)
+        let level: Float = min(1, pow(app.wave[i], 0.7))
+        let height: CGFloat = max(3, CGFloat(level) * 84)
+        return Capsule().fill(colour).frame(maxWidth: .infinity).frame(height: height)
+    }
+
     var body: some View {
         VStack(spacing: 14) {
             HStack(spacing: 8) {
                 Circle().fill(app.phase == .rest ? Color.gray : app.source.colour).frame(width: 8, height: 8)
-                Text(app.phase == .rest ? "Ready" : app.phase == .listening ? "Listening" : "Writing").fontWeight(.semibold)
+                Text(state).fontWeight(.semibold)
                 Spacer()
                 if app.phase != .rest { Text(app.since, style: .timer).monospacedDigit().opacity(0.7) }
             }
             HStack(spacing: 2) {
-                ForEach(0..<Alfaaz.bars, id: \.self) { i in
-                    let lit = app.phase == .listening || (Double(i) + 0.5) / Double(Alfaaz.bars) <= app.progress
-                    Capsule().fill(lit ? app.source.colour : .white.opacity(0.2))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: max(3, CGFloat(min(1, pow(app.wave[i], 0.7))) * 84))
-                }
+                ForEach(0..<Alfaaz.bars, id: \.self) { i in bar(i) }
             }
             .frame(height: 84)
             .accessibilityHidden(true)
