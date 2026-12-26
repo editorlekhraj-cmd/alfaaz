@@ -1,0 +1,230 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Alfaaz" Width="960" Height="664" MinWidth="800" MinHeight="600" WindowStartupLocation="CenterScreen"
+        Foreground="{DynamicResource Text}" FontFamily="Segoe UI Variable Text, Segoe UI, Nirmala UI" FontSize="13" UseLayoutRounding="True">
+  <!-- Brushes are set in code from the Windows theme. FromScreen, FromSound and FromFile mark where a text came from. -->
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="52" GlassFrameThickness="-1" CornerRadius="0" ResizeBorderThickness="6" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+  <Window.Resources>
+    <Style x:Key="Icon" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="17"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Stroke}"/>
+      <Setter Property="Padding" Value="14,7,14,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" CornerRadius="10" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+              <Border x:Name="over" CornerRadius="9" Padding="{TemplateBinding Padding}" Background="Transparent">
+                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+              </Border>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="over" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.75"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Text}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Padding" Value="11,10,14,10"/>
+      <Setter Property="Margin" Value="0,8,0,0"/>
+    </Style>
+    <Style x:Key="Plain" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+      <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Width" Value="32"/>
+      <Setter Property="Height" Value="32"/>
+    </Style>
+    <Style x:Key="Caption" TargetType="Button" BasedOn="{StaticResource Plain}">
+      <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="FontSize" Value="10"/>
+      <Setter Property="Width" Value="38"/>
+    </Style>
+    <Style TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" CornerRadius="8" Padding="0,6,0,7" Background="Transparent" BorderThickness="1" BorderBrush="Transparent">
+              <ContentPresenter HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource Text}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource Text}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Bg}"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource FromSound}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="MinWidth" Value="0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True">
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb"><Border CornerRadius="3" Margin="3,0,1,0" Background="{DynamicResource Muted}" Opacity="0.5"/></ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Border Background="{DynamicResource Bg}">
+    <Grid>
+      <Grid.Style>
+        <Style TargetType="Grid">
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized"><Setter Property="Margin" Value="7"/></DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </Grid.Style>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="344"/><ColumnDefinition/></Grid.ColumnDefinitions>
+
+      <!-- Left: what is being heard, and the ways to copy -->
+      <DockPanel Margin="20,0,20,20">
+        <TextBlock DockPanel.Dock="Top" Text="Alfaaz" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="17" FontWeight="SemiBold" Height="52" Padding="0,15,0,0"/>
+
+        <StackPanel x:Name="Actions" DockPanel.Dock="Bottom">
+        <Button x:Name="Grab" Style="{StaticResource Action}" Background="{DynamicResource FromScreen}" BorderBrush="{DynamicResource FromScreen}" Foreground="#1D1503" Padding="11,13,14,13" AutomationProperties.Name="Select text on screen">
+          <DockPanel>
+            <Border Width="38" Height="38" CornerRadius="9" Background="#26000000" Margin="0,0,12,0"><TextBlock Style="{StaticResource Icon}" Text="&#xE8D2;"/></Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Select text on screen" FontSize="15" FontWeight="SemiBold"/>
+              <TextBlock x:Name="Shortcut" Opacity="0.8" Margin="0,1,0,0"/>
+            </StackPanel>
+          </DockPanel>
+        </Button>
+        <StackPanel x:Name="Hearing">
+          <Button x:Name="Listen" Style="{StaticResource Action}" AutomationProperties.Name="Copy speech">
+            <DockPanel>
+              <Border Width="38" Height="38" CornerRadius="9" Background="{DynamicResource FromSound}" Margin="0,0,12,0"><TextBlock x:Name="ListenIcon" Style="{StaticResource Icon}" Text="&#xE767;" Foreground="#2B0503"/></Border>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="ListenTitle" Text="Copy speech" FontSize="15" FontWeight="SemiBold"/>
+                <TextBlock x:Name="ListenHint" Foreground="{DynamicResource Muted}" Margin="0,1,0,0"/>
+              </StackPanel>
+            </DockPanel>
+          </Button>
+          <Button x:Name="Choose" Style="{StaticResource Action}" AutomationProperties.Name="Choose video file">
+            <DockPanel>
+              <Border Width="38" Height="38" CornerRadius="9" Background="{DynamicResource FromFile}" Margin="0,0,12,0"><TextBlock Style="{StaticResource Icon}" Text="&#xE8B2;" Foreground="#031C2B"/></Border>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Choose video file" FontSize="15" FontWeight="SemiBold"/>
+                <TextBlock Text="Or drop it on this window" Foreground="{DynamicResource Muted}" Margin="0,1,0,0"/>
+              </StackPanel>
+            </DockPanel>
+          </Button>
+          <DockPanel Margin="2,14,0,0">
+            <Border DockPanel.Dock="Right" Width="176" CornerRadius="10" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" Padding="2">
+              <UniformGrid Columns="2">
+                <RadioButton x:Name="InRoman" GroupName="Script" Content="Roman"/>
+                <RadioButton x:Name="InHindi" GroupName="Script" Content="&#x0926;&#x0947;&#x0935;&#x0928;&#x093E;&#x0917;&#x0930;&#x0940;" AutomationProperties.Name="Devanagari"/>
+              </UniformGrid>
+            </Border>
+            <TextBlock Text="Spoken Hindi in" VerticalAlignment="Center"/>
+          </DockPanel>
+        </StackPanel>
+        </StackPanel>
+        <Border x:Name="Stage" MinHeight="150" CornerRadius="16" Background="#0E1719" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" Margin="0,0,0,6">
+          <Grid Margin="18,15,18,14" TextElement.Foreground="#F2F6F6">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <DockPanel>
+              <TextBlock x:Name="Time" DockPanel.Dock="Right" FontFamily="Bahnschrift, Segoe UI" FontSize="22" Margin="0,-5,0,0" AutomationProperties.Name="Time"/>
+              <Ellipse x:Name="Dot" Width="8" Height="8" Margin="0,1,8,0" Fill="#5E7276"/>
+              <TextBlock x:Name="State" Text="Ready" FontWeight="SemiBold" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+            </DockPanel>
+            <Border x:Name="WaveHost" Grid.Row="1" Margin="0,10" MaxHeight="150"/>
+            <TextBlock x:Name="StageHint" Grid.Row="2" Foreground="#A3B4B6" TextWrapping="Wrap"/>
+          </Grid>
+        </Border>
+      </DockPanel>
+
+      <!-- Right: everything copied, newest first -->
+      <Border Grid.Column="1" Background="{DynamicResource Side}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1,0,0,0">
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top" Height="52" Margin="22,0,8,0">
+            <Button x:Name="HideWindow" DockPanel.Dock="Right" Style="{StaticResource Caption}" Content="&#xE8BB;" ToolTip="Hide (keeps running near the clock)" AutomationProperties.Name="Hide window"/>
+            <Button x:Name="Minimize" DockPanel.Dock="Right" Style="{StaticResource Caption}" Content="&#xE921;" ToolTip="Minimize" AutomationProperties.Name="Minimize"/>
+            <Grid/>
+          </DockPanel>
+          <DockPanel DockPanel.Dock="Top" Margin="22,0,20,12">
+            <Button x:Name="CopyAll" DockPanel.Dock="Right" Content="Copy all"/>
+            <Button x:Name="Clear" DockPanel.Dock="Right" Content="Clear" Margin="0,0,8,0"/>
+            <Button x:Name="Undo" DockPanel.Dock="Right" Content="Undo" Margin="0,0,8,0" Visibility="Collapsed"/>
+            <StackPanel>
+              <TextBlock Text="Copied text" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="20" FontWeight="SemiBold"/>
+              <TextBlock x:Name="Status" MinHeight="18" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+          </DockPanel>
+          <Grid>
+            <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40,0,40,60" MaxWidth="330">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xE8C8;" FontSize="30" Foreground="{DynamicResource Muted}" Margin="0,0,0,14"/>
+              <TextBlock Text="Nothing copied yet" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+              <TextBlock x:Name="About" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,6,0,0" LineHeight="20"
+                         Text="Play a video, on YouTube or this PC. Then box the text you see, or copy the words being spoken. Each copy is kept here."/>
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Visible" Focusable="False" Padding="22,0,10,12">
+              <ItemsControl x:Name="Items" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border CornerRadius="12" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" Padding="16,8,10,12" Margin="0,0,0,10">
+                      <DockPanel>
+                        <DockPanel DockPanel.Dock="Top">
+                          <Button DockPanel.Dock="Right" Style="{StaticResource Plain}" Tag="Remove" Content="&#xE74D;" ToolTip="Remove" AutomationProperties.Name="Remove this text"/>
+                          <Button DockPanel.Dock="Right" Style="{StaticResource Plain}" Tag="Copy" Content="&#xE8C8;" ToolTip="Copy" AutomationProperties.Name="Copy this text"/>
+                          <Border x:Name="Mark" Width="9" Height="9" CornerRadius="3" Background="{DynamicResource FromScreen}" Margin="0,1,9,0"/>
+                          <TextBlock x:Name="From" Text="On screen" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                          <TextBlock Text="{Binding About}" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                        </DockPanel>
+                        <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Foreground="{DynamicResource Text}"
+                                 CaretBrush="{DynamicResource Text}" FontSize="15" Padding="0" Margin="-2,4,6,0" TextBlock.LineHeight="23" AutomationProperties.Name="Copied text"/>
+                      </DockPanel>
+                    </Border>
+                    <DataTemplate.Triggers>
+                      <DataTrigger Binding="{Binding From}" Value="Speech">
+                        <Setter TargetName="Mark" Property="Background" Value="{DynamicResource FromSound}"/><Setter TargetName="From" Property="Text" Value="Speech"/>
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding From}" Value="File">
+                        <Setter TargetName="Mark" Property="Background" Value="{DynamicResource FromFile}"/><Setter TargetName="From" Property="Text" Value="Video file"/>
+                      </DataTrigger>
+                    </DataTemplate.Triggers>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Border>
+</Window>

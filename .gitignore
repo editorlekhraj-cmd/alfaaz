@@ -1,0 +1,6 @@
+models/speech.bin
+build/
+runtime/
+__pycache__/
+*.exe
+*.zip

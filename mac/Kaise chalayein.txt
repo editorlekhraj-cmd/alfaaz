@@ -1,0 +1,18 @@
+ALFAAZ - Video se text copy karne ki app (Mac)
+
+M1 ya usse naya Mac chahiye, macOS 13 ya naya. Intel Mac par nahi chalegi.
+
+PEHLI BAAR
+1. ZIP kholo. "Alfaaz" ko Applications folder mein daalo.
+2. Alfaaz kholo. Mac roke to Done dabao.
+   Phir System Settings > Privacy & Security mein neeche "Open Anyway" dabao.
+3. Alfaaz "Screen Recording" maange to Settings mein Alfaaz ko on karo.
+   Phir Alfaaz ko Quit karke dobara kholo.
+
+VIDEO PAR LIKHA TEXT:  Control + Option + X, phir text par box banao. Copy ho gaya.
+VIDEO MEIN BOLA HUA:   Control + Option + S se shuru, wahi dobara dabao to ruk kar copy.
+MAC KI VIDEO FILE:     App mein video file chuno. Video chalani nahi padti.
+Hindi kis lipi mein aaye, Roman ya Devanagari, app mein chuno.
+Paste:                 Command + V
+
+Hindi, English, Hinglish. Internet nahi chahiye.
