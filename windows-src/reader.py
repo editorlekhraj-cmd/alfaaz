@@ -59,10 +59,32 @@ def find_boxes(img):
     return boxes
 
 
+def mend(boxes):
+    """A big short word such as हैं can be found as two pieces, one above the other. Makes them one box again.
+
+    Only beside a taller word that spans both, so two lines of text are never taken for one word.
+    """
+    # shortcut: compares upright boxes, so strongly tilted text is not mended; turn the corners first if that matters
+    boxes = list(boxes)
+    for word in sorted(boxes, key=lambda b: -np.ptp(b[:, 1])):
+        (left, top), (right, bottom) = word.min(0), word.max(0)
+        tall = bottom - top
+        near = [b for b in boxes if np.ptp(b[:, 1]) < 0.75 * tall and b[:, 1].min() > top - 0.2 * tall and b[:, 1].max() < bottom + 0.2 * tall
+                and (0 <= b[:, 0].min() - right + 0.2 * tall < tall or 0 <= left - b[:, 0].max() + 0.2 * tall < tall)]
+        for a in near:
+            for b in near:
+                wide = min(a[:, 0].max(), b[:, 0].max()) - max(a[:, 0].min(), b[:, 0].min())
+                if a[:, 1].mean() < b[:, 1].mean() and wide > 0.6 * min(np.ptp(a[:, 0]), np.ptp(b[:, 0])) and b[:, 1].min() - a[:, 1].max() < 0.2 * tall:
+                    (x, y), (x2, y2) = np.vstack([a, b]).min(0), np.vstack([a, b]).max(0)
+                    rest = [c for c in boxes if c is not a and c is not b]
+                    return mend(rest + [np.array([[x, y], [x2, y], [x2, y2], [x, y2]], np.float32)])
+    return boxes
+
+
 def join(boxes):
     """Hindi lines are found word by word. Reading the whole line at once keeps the marks at word edges."""
     lines = []
-    for box in sorted(boxes, key=lambda b: b[:, 0].min()):
+    for box in sorted(mend(boxes), key=lambda b: b[:, 0].min()):
         h = np.linalg.norm(box[3] - box[0])
         for line in lines:
             tall = np.linalg.norm(line[3] - line[0])

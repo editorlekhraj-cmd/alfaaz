@@ -63,6 +63,7 @@ PY="$RES/python/bin/python3"
 "$PY" -B "$RES/src/reader.py" test/text.png | tee "$T/text.txt"
 grep -qx 'Subscribe karo 25 videos' "$T/text.txt"
 grep -qx 'नमस्ते दोस्तो' "$T/text.txt"
+"$PY" -B "$RES/src/reader.py" test/big-hindi.png | grep -x 'आज का वीडियो शुरू करते हैं'
 "$PY" -B "$RES/src/speech.py" test/english.wav | tail -1 | tee "$T/speech.txt"
 "$PY" -c 'import json,sys; assert len(json.load(open(sys.argv[1])).get("text","").split()) > 10' "$T/speech.txt"
 open "$APP"
