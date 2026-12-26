@@ -1,63 +1,58 @@
 # Alfaaz
 
-**Video mein jo likha ya bola hai, use copy karo.** YouTube ya apne computer ki koi bhi video. Hindi, English, Hinglish. Free, bina internet, bina account.
-
-*Copy the text shown in any video, or the words spoken in it. Hindi, English and Hinglish, offline, for Windows and Mac.*
+**Copy the text shown in any video, or the words spoken in it.** Works with YouTube or any video on your computer. Hindi, English and Hinglish. Free, offline, no account.
 
 ## About
 
-Alfaaz ek free software hai jo video se text nikaalta hai. Video rokkar haath se type karne ki zaroorat nahi: shortcut dabao, text copy ho jata hai, jahan chaho paste karo.
+Alfaaz is free software that gets text out of videos. No more pausing and typing by hand: press a shortcut, the text is copied, and you paste it anywhere.
 
-**Kya karta hai**
-- **Screen ka text:** chalti video par box banao, usme likha text copy.
-- **Bola hua:** video ki awaaz sunkar shabd likh deta hai.
-- **Video file:** apne computer ki video do, uska bola hua text mil jata hai. Video chalani nahi padti.
-- **Hindi apni pasand se:** boli hui Hindi Roman ya देवनागरी mein.
+- **On-screen text:** draw a box on a playing video to copy the text inside it.
+- **Spoken words:** Alfaaz listens to the video and writes down what is said.
+- **Video files:** choose a video on your computer and get its spoken words without playing it.
+- **Hindi your way:** spoken Hindi in Roman letters or देवनागरी.
 
-**Kiske kaam ka hai:** video editors, content creators, students, aur jise bhi video se caption, script ya notes chahiye.
-
-**Kya khaas hai:** Hindi, English aur Hinglish teeno samajhta hai. Sab kuch tumhare computer par hota hai, video kahin upload nahi hoti. Internet ya account nahi chahiye.
+Made for video editors, content creators, students, and anyone who needs captions, scripts or notes from a video.
 
 ## Download
 
 | Computer | Download | Size |
 |---|---|---|
 | **Windows 10 / 11** (64-bit) | [**Alfaaz-Windows.zip**](https://github.com/editorlekhraj-cmd/alfaaz/releases/download/windows/Alfaaz-Windows.zip) | 1.7 GB |
-| Windows, sirf screen ka text | [Alfaaz-Windows-small.zip](https://github.com/editorlekhraj-cmd/alfaaz/releases/download/windows/Alfaaz-Windows-small.zip) | 98 MB |
-| **Mac** (M1 ya naya, macOS 13+) | [**Alfaaz-Mac.zip**](https://github.com/editorlekhraj-cmd/alfaaz/releases/download/mac/Alfaaz-Mac.zip) | 1.6 GB |
+| Windows, on-screen text only | [Alfaaz-Windows-small.zip](https://github.com/editorlekhraj-cmd/alfaaz/releases/download/windows/Alfaaz-Windows-small.zip) | 98 MB |
+| **Mac** (M1 or newer, macOS 13+) | [**Alfaaz-Mac.zip**](https://github.com/editorlekhraj-cmd/alfaaz/releases/download/mac/Alfaaz-Mac.zip) | 1.6 GB |
 
-Badi file isliye hai kyunki awaaz samajhne wala model andar hi hai. Tabhi internet nahi chahiye.
+The download is large because the speech model is included. That is why it works without internet.
 
-![Alfaaz ki window](docs/app.png)
+![The Alfaaz window](docs/app.png)
 
-## Pehli baar kholna
+## First launch
 
-**Windows:** ZIP par right-click, **Extract All**. Phir `Alfaaz.exe` kholo. Windows roke to **More info**, phir **Run anyway**.
+**Windows:** Right-click the ZIP and choose **Extract All**. Then open `Alfaaz.exe`. If Windows blocks it, click **More info**, then **Run anyway**.
 
-**Mac:** ZIP kholo, Alfaaz ko **Applications** mein daalo aur kholo. Mac roke to **System Settings > Privacy & Security** mein **Open Anyway**. Phir **Screen Recording** on karke app dobara kholo.
+**Mac:** Open the ZIP, move Alfaaz to **Applications** and open it. If macOS blocks it, go to **System Settings > Privacy & Security** and click **Open Anyway**. Then turn on **Screen Recording** and reopen the app.
 
-Yeh warning isliye aati hai kyunki app par paid developer certificate nahi hai. Poora code yahin hai, khud dekh sakte ho.
+You see this warning because the app has no paid developer certificate. All the code is here for you to check.
 
-## Istemal
+## How to use
 
-| Kya copy karna hai | Windows | Mac |
+| To copy | Windows | Mac |
 |---|---|---|
-| Video par likha text | `Ctrl + Alt + X`, phir box banao | `Control + Option + X`, phir box banao |
-| Video mein bola hua | `Ctrl + Alt + S` se shuru, wahi dobara dabao to copy | `Control + Option + S` se shuru, wahi dobara dabao to copy |
-| Computer ki video file | **Choose video file** dabao | **Choose video file** dabao |
+| Text shown in a video | `Ctrl + Alt + X`, then draw a box | `Control + Option + X`, then draw a box |
+| Words spoken in a video | `Ctrl + Alt + S` to start, same keys again to copy | `Control + Option + S` to start, same keys again to copy |
+| Words from a video file | Click **Choose video file** | Click **Choose video file** |
 
-[Photo wali guide dekho](docs/guide.png)
+[See the picture guide (in Hinglish)](docs/guide.png)
 
-## Sawaal
+## Questions
 
-**Shabd galat aa rahe hain?** Awaaz copy karte waqt sirf ek video chalao. Gaana ya doosra tab chal raha ho to awaazein mil jaati hain.
+**Getting the wrong words?** Play only one video while copying speech. Music or sound from another tab gets mixed in.
 
-**Text nahi mila?** Video ko saaf frame par rokkar thoda bada box banao.
+**No text found?** Pause the video on a clear frame and draw a slightly bigger box.
 
-**Meri video kahin jaati hai?** Nahi. Sab kuch tumhare computer par hi hota hai.
+**Is my video uploaded anywhere?** No. Everything happens on your computer.
 
-**Dikkat ya idea?** [Yahan likho](https://github.com/editorlekhraj-cmd/alfaaz/issues/new).
+**Problem or idea?** [Tell us here](https://github.com/editorlekhraj-cmd/alfaaz/issues/new).
 
 ## Credits
 
-Alfaaz in projects par bana hai, har ek apne license ke saath: [Whisper](https://github.com/openai/whisper) aur [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT), [PaddleOCR PP-OCRv5](https://github.com/PaddlePaddle/PaddleOCR) (Apache 2.0), [FFmpeg](https://ffmpeg.org) (GPL; Windows build: [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)), [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT), [OpenCV](https://opencv.org) (Apache 2.0), [NumPy](https://numpy.org) (BSD), [Python](https://python.org) (PSF), aur Hindi word list (GPL, [details](models/hindi-words)).
+Alfaaz is built on these projects, each under its own license: [Whisper](https://github.com/openai/whisper) and [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT), [PaddleOCR PP-OCRv5](https://github.com/PaddlePaddle/PaddleOCR) (Apache 2.0), [FFmpeg](https://ffmpeg.org) (GPL; Windows build: [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)), [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT), [OpenCV](https://opencv.org) (Apache 2.0), [NumPy](https://numpy.org) (BSD), [Python](https://python.org) (PSF), and a Hindi word list (GPL, [details](models/hindi-words)).
