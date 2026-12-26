@@ -41,7 +41,7 @@ You see this warning because the app has no paid developer certificate. All the 
 | Words spoken in a video | `Ctrl + Alt + S` to start, same keys again to copy | `Control + Option + S` to start, same keys again to copy |
 | Words from a video file | Click **Choose video file** | Click **Choose video file** |
 
-[See the picture guide (in Hinglish)](docs/guide.png)
+[See the picture guide](docs/guide-en.png) ([Hinglish](docs/guide.png))
 
 ## Questions
 
