@@ -42,10 +42,13 @@ iconutil -c icns build/Alfaaz.iconset -o "$RES/Alfaaz.icns"
 find "$APP" -type f \( -perm -100 -o -name '*.so' -o -name '*.dylib' \) -print0 | while IFS= read -r -d '' file; do
     file -b "$file" | grep -q Mach-O || continue
     lowest=$(otool -l "$file" | awk '/minos|LC_VERSION_MIN_MACOSX/ {seen=1} $1=="minos" || (seen && $1=="version") {print $2; exit}')
-    if [ "${lowest%%.*}" -gt 13 ]; then echo "Needs macOS $lowest: $file"; exit 1; fi
-    if otool -L "$file" | tail -n +2 | grep -E '/opt/homebrew|/usr/local|/Users/'; then echo "Outside file used by $file"; exit 1; fi
+    if [ "${lowest%%.*}" -gt 13 ]; then echo "Needs macOS $lowest: $file" >> build/problems; fi
+    own=$(otool -D "$file" | tail -n +2) # a library also lists its own name, which is not a file it needs
+    outside=$(otool -L "$file" | tail -n +2 | awk '{print $1}' | grep -E '^(/opt/homebrew|/usr/local|/Users)/' | grep -vxF "${own:-none}" || true)
+    if [ -n "$outside" ]; then echo "$file needs $outside" >> build/problems; fi
     codesign --force --sign - "$file" 2>/dev/null
 done
+if [ -f build/problems ]; then cat build/problems; exit 1; fi
 codesign --force --sign - "$APP"
 
 ditto -c -k --sequesterRsrc --keepParent build/Alfaaz-Mac build/Alfaaz-Mac.zip
